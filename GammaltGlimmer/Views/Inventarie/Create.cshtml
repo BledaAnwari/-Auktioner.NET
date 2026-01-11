@@ -1,0 +1,66 @@
+@model GammaltGlimmer.Models.Forsaljningsobjekt
+
+@{
+    ViewData["Title"] = "Nytt Objekt";
+}
+
+<h1>Registrera Objekt</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="ObjektId" class="control-label"></label>
+                <input asp-for="ObjektId" class="form-control" placeholder="ABC123456" />
+                <span asp-validation-for="ObjektId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Namn" class="control-label"></label>
+                <input asp-for="Namn" class="form-control" />
+                <span asp-validation-for="Namn" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Beskrivning" class="control-label"></label>
+                <textarea asp-for="Beskrivning" class="form-control"></textarea>
+                <span asp-validation-for="Beskrivning" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Artionde" class="control-label"></label>
+                <input asp-for="Artionde" class="form-control" placeholder="19XX" />
+                <span asp-validation-for="Artionde" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Kategori" class="control-label"></label>
+                <input asp-for="Kategori" class="form-control" />
+                <span asp-validation-for="Kategori" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Inkopspris" class="control-label"></label>
+                    <input asp-for="Inkopspris" class="form-control" />
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Utgangspris" class="control-label"></label>
+                    <input asp-for="Utgangspris" class="form-control" />
+                    <span asp-validation-for="Utgangspris" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Spara" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Tillbaka</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,83 @@
+@model GammaltGlimmer.Models.Forsaljningsobjekt
+
+@{
+    ViewData["Title"] = "Redigera";
+    // Check if Admin
+    bool arChef = User.IsInRole("Admin") || (User.Identity?.Name?.Contains("admin") ?? false);
+}
+
+<h1>Redigera Objekt</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ObjektId" />
+
+            <div class="mb-3">
+                <strong>Objekt-ID:</strong> @Model.ObjektId
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Namn" class="control-label"></label>
+                <input asp-for="Namn" class="form-control" />
+                <span asp-validation-for="Namn" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Beskrivning" class="control-label"></label>
+                <textarea asp-for="Beskrivning" class="form-control"></textarea>
+                <span asp-validation-for="Beskrivning" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Kategori" class="control-label"></label>
+                <input asp-for="Kategori" class="form-control" />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Inkopspris" class="control-label"></label>
+                    <input asp-for="Inkopspris" class="form-control" />
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Utgangspris" class="control-label"></label>
+                    <input asp-for="Utgangspris" class="form-control" />
+                    <span asp-validation-for="Utgangspris" class="text-danger"></span>
+                </div>
+            </div>
+            
+            <input type="hidden" asp-for="Artionde" />
+
+            @if (arChef)
+            {
+                <div class="card p-3 mb-3 bg-light">
+                    <h5>Auktionsansvarig</h5>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" asp-for="ArSald" />
+                        <label class="form-check-label" asp-for="ArSald"></label>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Slutpris" class="control-label"></label>
+                        <input asp-for="Slutpris" class="form-control" />
+                    </div>
+                </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="ArSald" />
+                <input type="hidden" asp-for="Slutpris" />
+            }
+
+            <div class="form-group">
+                <input type="submit" value="Spara ändringar" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Tillbaka</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

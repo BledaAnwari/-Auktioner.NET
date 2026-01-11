@@ -1,0 +1,3 @@
+Projektet är byggd med ASP.NET Core MVC och är uppdelad i Models, Views och Controllers. I Models finns klasser för försäljningsobjekt och regler för dem. I Controllers finns logiken som bestämmer vad som ska visas och vem som får göra vad. Views används för att visa sidorna till användaren. Denna uppdelning gör koden lättare att läsa och ändra, och man vet var olika saker ska ligga.
+
+Databasen hanteras i en egen DbContext i Data-mappen och använder Entity Framework Core med UseInMemoryDatabase, så man behöver inte installera riktig databas. Användare och roller sköts med ASP.NET Identity och är inte blandat med försäljningsobjekten. Tester ligger i ett eget projekt så man kan testa reglerna utan att köra hela webbsidan.

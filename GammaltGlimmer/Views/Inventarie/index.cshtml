@@ -1,0 +1,44 @@
+@model IEnumerable<GammaltGlimmer.Models.Forsaljningsobjekt>
+
+@{
+    ViewData["Title"] = "Inventarie";
+}
+
+<h1>Inventarie</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Registrera nytt objekt</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Objekt</th>
+            <th>Kategori</th>
+            <th>Utgångspris</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.ObjektId</td>
+            <td>@item.Namn</td>
+            <td>@item.Kategori</td>
+            <td>@item.Utgangspris kr</td>
+            <td>
+                @if(item.ArSald) {
+                    <span class="badge bg-success">SÅLD (@item.Slutpris kr)</span>
+                } else {
+                    <span class="badge bg-secondary">I Lager</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Redigera</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
